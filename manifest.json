@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "MaaJanki SEO, Schema & Link Inspector",
+  "short_name": "MaaJanki SEO",
+  "version": "1.0.0",
+  "description": "Instant on-page SEO audit, JSON-LD AEO schema detector, and internal/external backlink analyzer by MaaJanki Web Tech.",
+  "homepage_url": "https://maajankiwebtech.com/chrome-extension",
+  "author": "MaaJanki Web Tech LLP",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MaaJanki SEO & Link Inspector",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

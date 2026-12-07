@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 400px;
+  background: #020617;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ext-header {
+  background: linear-gradient(135deg, #042544 0%, #020b18 100%);
+  border-bottom: 2px solid #FD6A02;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ext-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ext-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(253, 106, 2, 0.45);
+}
+
+.ext-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.ext-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.ext-score-pill {
+  background: rgba(253, 106, 2, 0.16);
+  border: 1.5px solid #FD6A02;
+  color: #FD6A02;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.ext-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #041529;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ext-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 10px 6px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ext-tab.active {
+  color: #FD6A02;
+  border-bottom-color: #FD6A02;
+  background: rgba(253, 106, 2, 0.06);
+}
+
+.ext-body {
+  padding: 12px 14px;
+  max-height: 410px;
+  overflow-y: auto;
+}
+
+.ext-error {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.ext-card {
+  background: #041c36;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+
+.ext-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #FD6A02;
+  margin-bottom: 5px;
+}
+
+.ext-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  text-transform: none;
+}
+
+.ext-pill.good {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.ext-pill.warn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.ext-val {
+  color: #f1f5f9;
+  font-size: 12.5px;
+  word-break: break-word;
+}
+
+.ext-val.small {
+  font-size: 11.5px;
+}
+
+.muted {
+  color: #94a3b8 !important;
+}
+
+.ext-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ext-stat {
+  background: #041c36;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.ext-stat-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FD6A02;
+}
+
+.ext-stat-lbl {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.ext-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ext-list li {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12px;
+  color: #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ext-cta-box {
+  background: linear-gradient(135deg, rgba(253, 106, 2, 0.16), rgba(4, 37, 68, 0.9));
+  border: 1px solid rgba(253, 106, 2, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.ext-cta-box h3 {
+  font-size: 13.5px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.ext-cta-box p {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.ext-btn-primary {
+  display: block;
+  width: 100%;
+  background: #FD6A02;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 9px 12px;
+  border-radius: 24px;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.ext-btn-primary:hover {
+  background: #ff7c20;
+}
+
+.ext-tools-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ext-tools-links a {
+  color: #FD6A02;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ext-tools-links a:hover {
+  text-decoration: underline;
+}
+
+.ext-footer {
+  background: #041529;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ext-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  border-radius: 16px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ext-btn-ghost:hover {
+  border-color: #FD6A02;
+  color: #FD6A02;
+}
+
+.ext-powered {
+  font-size: 11.5px;
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.ext-powered strong {
+  color: #FD6A02;
+}

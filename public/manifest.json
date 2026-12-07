@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "MWT SEO Lens",
+  "short_name": "MWT SEO Lens",
+  "version": "1.0.0",
+  "description": "Understand Your Website. Improve Your SEO. Instant on-page SEO analyzer, meta, headings, images, links & reports by Maajanki Web Tech.",
+  "homepage_url": "https://maajankiwebtech.com/tools/mwt-seo-lens",
+  "author": "Maajanki Web Tech",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "MWT SEO Lens — Understand Your Website. Improve Your SEO.",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MWT SEO Lens — Free On-Page SEO Analyzer Chrome Extension | Maajanki Web Tech</title>
+    <meta
+      name="description"
+      content="Understand Your Website. Improve Your SEO. MWT SEO Lens is a free Manifest V3 Chrome extension by Maajanki Web Tech for instant meta, heading, image, link, and technical SEO audits."
+    />
+    <link rel="canonical" href="https://maajankiwebtech.com/tools/mwt-seo-lens" />
+    <meta property="og:title" content="MWT SEO Lens — Free On-Page SEO Analyzer Chrome Extension" />
+    <meta
+      property="og:description"
+      content="Instant on-page SEO audits, transparent 100-point scoring, and client-ready PDF & JSON reports directly in Chrome. 100% local & privacy-first."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maajankiwebtech.com/tools/mwt-seo-lens" />
+    <style>
+      :root {
+        --bg: #101522;
+        --bg-card: rgba(23, 27, 48, 0.72);
+        --bg-card-strong: rgba(23, 27, 48, 0.92);
+        --border: rgba(248, 250, 252, 0.1);
+        --border-hover: rgba(139, 92, 246, 0.45);
+        --accent: #8b5cf6;
+        --cyan: #22d3ee;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(circle at 15% 8%, rgba(139, 92, 246, 0.22), transparent 36%),
+          radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.16), transparent 34%),
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: rgba(16, 21, 34, 0.78);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        padding: 1.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-icon-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 8.5px;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.1;
+      }
+
+      .brand-text span {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.18s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+        cursor: pointer;
+        border: none;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        padding: 12px 22px;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+        color: #0b0f19;
+        font-size: 0.94rem;
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.28);
+      }
+
+      .btn-secondary {
+        padding: 12px 22px;
+        background: rgba(23, 27, 48, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--text);
+        font-size: 0.94rem;
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(34, 211, 238, 0.5);
+      }
+
+      .btn-sm {
+        padding: 9px 16px;
+        font-size: 0.84rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(139, 92, 246, 0.14);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        color: #ddd6fe;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--success);
+        box-shadow: 0 0 8px var(--success);
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 4.3vw, 3.45rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        margin: 0 0 18px;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #f8fafc 15%, #c4b5fd 55%, #22d3ee 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-sub {
+        font-size: 1.08rem;
+        color: var(--muted);
+        max-width: 560px;
+        margin: 0 0 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+        max-width: 480px;
+        font-size: 0.84rem;
+        color: #cbd5e1;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Interactive Extension Mockup */
+      .extension-frame {
+        background: rgba(16, 21, 34, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        box-shadow:
+          0 28px 70px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(139, 92, 246, 0.15);
+        overflow: hidden;
+        max-width: 395px;
+        margin: 0 auto;
+      }
+
+      .ext-header {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(23, 27, 48, 0.75);
+      }
+
+      .ext-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 8px 12px;
+        background: rgba(16, 21, 34, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ext-tab-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 6px 4px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .ext-tab-btn.active {
+        background: rgba(139, 92, 246, 0.25);
+        border-color: rgba(139, 92, 246, 0.45);
+        color: var(--text);
+      }
+
+      .ext-body {
+        padding: 14px;
+        min-height: 290px;
+      }
+
+      .ext-panel {
+        display: none;
+      }
+
+      .ext-panel.active {
+        display: block;
+      }
+
+      .mini-card {
+        background: rgba(23, 27, 48, 0.78);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        max-width: 660px;
+        margin: 0 auto 44px;
+      }
+
+      .section-kicker {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--cyan);
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        font-size: clamp(1.7rem, 3vw, 2.3rem);
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .glass-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+      }
+
+      .icon-box {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(34, 211, 238, 0.18));
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        color: var(--cyan);
+      }
+
+      .glass-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.08rem;
+      }
+
+      .glass-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      .step-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        color: #0b0f19;
+        font-weight: 800;
+        font-size: 0.88rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+
+      /* Scoring Bars */
+      .score-row {
+        margin-bottom: 12px;
+      }
+
+      .score-row-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        margin-bottom: 5px;
+      }
+
+      .bar-bg {
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+      }
+
+      /* FAQ */
+      .faq-list {
+        max-width: 820px;
+        margin: 0 auto;
+        display: grid;
+        gap: 12px;
+      }
+
+      details.faq-item {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+      }
+
+      details.faq-item summary {
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      details.faq-item p {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      /* CTA Banner */
+      .cta-banner {
+        background:
+          radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.28), transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.2), transparent 50%),
+          var(--bg-card-strong);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        border-radius: 24px;
+        padding: 48px 32px;
+        text-align: center;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 36px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+
+      footer a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid,
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 40px 0 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="wrap nav-inner">
+        <a class="brand" href="https://maajankiwebtech.com/">
+          <div class="brand-icon">
+            <div class="brand-icon-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </div>
+          </div>
+          <div class="brand-text">
+            <strong>MWT SEO Lens</strong>
+            <span>by Maajanki Web Tech</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#scoring">Scoring</a>
+          <a href="#faq">FAQ</a>
+          <a href="mwt-seo-lens-privacy-policy.html">Privacy</a>
+        </div>
+
+        <a class="btn btn-primary btn-sm" href="#install">Install Free Extension</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="badge-pill">
+              <span class="badge-dot"></span>
+              <span>Manifest V3 • 100% Local • Free Forever</span>
+            </div>
+            <h1 class="gradient-text">Understand Your Website. Improve Your SEO.</h1>
+            <p class="hero-sub">
+              <strong>MWT SEO Lens</strong> by Maajanki Web Tech turns any Chrome tab into a
+              comprehensive on-page SEO audit—complete with transparent scoring, prioritized fixes,
+              and client-ready PDF &amp; JSON reports.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Install Free Extension</a>
+              <a class="btn btn-secondary" href="https://maajankiwebtech.com/">Visit Maajanki Web Tech</a>
+            </div>
+            <div class="trust-strip">
+              <div class="trust-item"><span style="color:#34d399">✓</span> Zero data leaves your browser</div>
+              <div class="trust-item"><span style="color:#34d399">✓</span> PDF, JSON &amp; Print reports</div>
+              <div class="trust-item"><span style="color:#34d399">✓</span> Works on WordPress &amp; SPAs</div>
+              <div class="trust-item"><span style="color:#34d399">✓</span> No signup or API keys</div>
+            </div>
+          </div>
+
+          <!-- Interactive Popup Preview -->
+          <div class="extension-frame" aria-label="Interactive MWT SEO Lens Preview">
+            <div class="ext-header">
+              <div>
+                <strong style="font-size:0.9rem;">MWT SEO Lens</strong>
+                <div style="font-size:0.7rem;color:var(--muted);">Interactive Preview</div>
+              </div>
+              <span style="font-size:0.72rem;padding:4px 10px;border-radius:999px;background:rgba(52,211,153,0.16);color:#34d399;font-weight:700;">
+                Score 94/100
+              </span>
+            </div>
+
+            <div class="ext-tabs" role="tablist">
+              <button class="ext-tab-btn active" data-tab="overview" type="button">Overview</button>
+              <button class="ext-tab-btn" data-tab="onpage" type="button">On-Page</button>
+              <button class="ext-tab-btn" data-tab="links" type="button">Links</button>
+              <button class="ext-tab-btn" data-tab="reports" type="button">Reports</button>
+            </div>
+
+            <div class="ext-body">
+              <div class="ext-panel active" id="panel-overview">
+                <div class="mini-card" style="display:flex;align-items:center;gap:14px;">
+                  <div style="width:64px;height:64px;border-radius:50%;border:5px solid #34d399;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;flex-shrink:0;">
+                    94
+                  </div>
+                  <div>
+                    <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;">SEO Health</div>
+                    <div style="font-weight:700;color:#34d399;">Excellent</div>
+                    <div style="font-size:0.76rem;color:#cbd5e1;margin-top:2px;">14 passed • 1 low issue</div>
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.78rem;font-weight:600;margin-bottom:6px;">Quick Recommendation</div>
+                  <div style="font-size:0.76rem;color:#fbbf24;">[LOW] 1 image missing explicit width/height</div>
+                  <div style="font-size:0.73rem;color:var(--muted);margin-top:4px;">Add width and height attributes to prevent layout shift.</div>
+                </div>
+              </div>
+
+              <div class="ext-panel" id="panel-onpage">
+                <div class="mini-card">
+                  <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px;">
+                    <strong>Title Tag</strong>
+                    <span style="color:#34d399;">54 chars</span>
+                  </div>
+                  <div style="font-size:0.75rem;color:var(--muted);">Maajanki Web Tech — Technical SEO &amp; Web Engineering</div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.78rem;font-weight:600;margin-bottom:6px;">Heading Structure</div>
+                  <div style="font-size:0.75rem;color:#cbd5e1;">H1: 1 • H2: 4 • H3: 6 • No empty headings</div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.78rem;font-weight:600;">Schema &amp; Social</div>
+                  <div style="font-size:0.75rem;color:#22d3ee;margin-top:3px;">JSON-LD: Organization, WebPage • OG: 5/5</div>
+                </div>
+              </div>
+
+              <div class="ext-panel" id="panel-links">
+                <div class="mini-card" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;">
+                  <div><strong style="color:#22d3ee;">28</strong><div style="font-size:0.68rem;color:var(--muted);">Internal</div></div>
+                  <div><strong style="color:#8b5cf6;">6</strong><div style="font-size:0.68rem;color:var(--muted);">External</div></div>
+                  <div><strong style="color:#34d399;">0</strong><div style="font-size:0.68rem;color:var(--muted);">Empty Anchor</div></div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.76rem;font-weight:600;">Explore SEO Services</div>
+                  <div style="font-size:0.7rem;color:var(--muted);">https://maajankiwebtech.com/services • internal</div>
+                </div>
+              </div>
+
+              <div class="ext-panel" id="panel-reports">
+                <div class="mini-card">
+                  <div style="font-size:0.72rem;color:var(--cyan);font-weight:700;">MAAJANKI WEB TECH</div>
+                  <div style="font-size:0.86rem;font-weight:700;margin:4px 0;">Client-Ready SEO Exports</div>
+                  <div style="font-size:0.74rem;color:var(--muted);margin-bottom:10px;">Export clean PDF, sanitized JSON, or print-ready audit reports.</div>
+                  <div style="display:grid;gap:6px;">
+                    <div style="text-align:center;padding:8px;border-radius:10px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);color:#0b0f19;font-weight:700;font-size:0.78rem;">Download PDF Report</div>
+                    <div style="text-align:center;padding:7px;border-radius:10px;border:1px solid var(--border);font-size:0.76rem;">Download JSON • Print Report</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-kicker">Complete Diagnostic Suite</div>
+            <h2>Everything You Need for On-Page SEO Audits</h2>
+            <p>Six focused analyzers built for website owners, agencies, and developers.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/></svg>
+              </div>
+              <h3>Meta Tag Analyzer</h3>
+              <p>Detects missing titles and descriptions, checks character counts, robots directives, canonical URLs, HTML lang, and charset.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="m17 12 3-2v8"/></svg>
+              </div>
+              <h3>Heading Hierarchy</h3>
+              <p>Counts H1–H6 tags, flags missing or multiple H1s, detects empty headings, and visualizes the full document outline.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </div>
+              <h3>Image SEO Inspector</h3>
+              <p>Distinguishes missing vs. empty <code>alt=""</code> attributes, inspects dimensions, and lists problematic image URLs.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <h3>Link Analyzer</h3>
+              <p>Classifies internal and external links, checks anchor text, <code>nofollow</code>, <code>sponsored</code>, <code>ugc</code>, and <code>target="_blank"</code> safety.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>Technical &amp; Schema</h3>
+              <p>Verifies HTTPS, viewport, JSON-LD &amp; Microdata structured data, Open Graph, and Twitter Card tags with honest header disclosures.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </div>
+              <h3>Client-Ready Reports</h3>
+              <p>Generate branded PDF reports, sanitized JSON exports, or open a print-ready summary to share with clients and teams.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-kicker">Simple Workflow</div>
+            <h2>Audit Any Page in 3 Seconds</h2>
+            <p>Zero configuration, zero external servers—everything runs on-demand inside Chrome.</p>
+          </div>
+          <div class="grid-3">
+            <div class="glass-card">
+              <span class="step-num">1</span>
+              <h3>Navigate to Any Webpage</h3>
+              <p>Open any landing page, blog post, WordPress site, or JavaScript-rendered web app.</p>
+            </div>
+            <div class="glass-card">
+              <span class="step-num">2</span>
+              <h3>Click MWT SEO Lens</h3>
+              <p>The extension inspects the live DOM locally and computes a transparent 0–100 diagnostic score.</p>
+            </div>
+            <div class="glass-card">
+              <span class="step-num">3</span>
+              <h3>Fix Issues &amp; Export</h3>
+              <p>Review High, Medium, and Low recommendations and download your PDF or JSON report.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scoring & Examples -->
+      <section id="scoring">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-kicker">Transparent Methodology</div>
+            <h2>Honest, Weighted Diagnostic Scoring</h2>
+            <p>Non-applicable checks (such as 0 images on a text-only page) are excluded cleanly. Scores measure on-page best practices—never claimed as Google's ranking algorithm.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <h3 style="margin-bottom:18px;">100-Point Category Weights</h3>
+              <div class="score-row">
+                <div class="score-row-top"><span>Metadata</span><strong>20 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top"><span>Technical SEO</span><strong>20 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top"><span>Heading Structure</span><strong>15 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top"><span>Image Optimization</span><strong>15 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top"><span>Links &amp; Anchor Hygiene</span><strong>15 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+              </div>
+              <div class="score-row" style="margin-bottom:0;">
+                <div class="score-row-top"><span>Social &amp; Structured Data</span><strong>15 pts</strong></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="margin-bottom:14px;">Example Detected Recommendations</h3>
+              <div class="mini-card">
+                <span style="font-size:0.7rem;font-weight:700;color:var(--error);">HIGH</span>
+                <strong style="display:block;font-size:0.9rem;margin:2px 0;">Missing Meta Description</strong>
+                <p style="font-size:0.82rem;">Add a 120–160 character summary so search engines display a compelling snippet.</p>
+              </div>
+              <div class="mini-card">
+                <span style="font-size:0.7rem;font-weight:700;color:var(--warning);">MEDIUM</span>
+                <strong style="display:block;font-size:0.9rem;margin:2px 0;">Multiple H1 Tags Detected (2)</strong>
+                <p style="font-size:0.82rem;">Use a single primary H1 for the main topic and H2–H6 for subsections.</p>
+              </div>
+              <div class="mini-card" style="margin-bottom:0;">
+                <span style="font-size:0.7rem;font-weight:700;color:var(--cyan);">LOW</span>
+                <strong style="display:block;font-size:0.9rem;margin:2px 0;">target="_blank" Missing noopener</strong>
+                <p style="font-size:0.82rem;">Add <code>rel="noopener noreferrer"</code> to external new-tab links.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-kicker">FAQ</div>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does MWT SEO Lens send my website data to any server?</summary>
+              <p>No. All SEO analysis executes 100% locally in your Chrome browser. No browsing history is collected, and no webpage content leaves your device. Read our <a href="mwt-seo-lens-privacy-policy.html" style="color:var(--cyan);">Privacy Policy</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the 0–100 score represent Google's actual ranking score?</summary>
+              <p>No. It is a transparent diagnostic score based on documented on-page technical and structural best practices, not Google's proprietary ranking algorithm.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can it audit JavaScript-rendered (React, Next.js, Vue) pages?</summary>
+              <p>Yes. MWT SEO Lens inspects the live rendered DOM in your active tab, so it sees dynamically hydrated titles, headings, JSON-LD, and links.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why can't it check X-Robots-Tag HTTP headers or link indexation?</summary>
+              <p>Client-side DOM scripts only have access to the webpage's HTML DOM, not raw HTTP response headers or search engine index databases. MWT SEO Lens discloses these limits transparently.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Final CTA -->
+      <section id="install">
+        <div class="wrap">
+          <div class="cta-banner">
+            <div class="section-kicker">Maajanki Web Tech</div>
+            <h2>Need Help Improving Your Website SEO?</h2>
+            <p style="color:var(--muted);max-width:600px;margin:0 auto 26px;">
+              Install <strong>MWT SEO Lens</strong> free for instant browser audits, or partner with
+              <strong>Maajanki Web Tech</strong> for full-scale technical SEO, content strategy, and
+              high-performance web development.
+            </p>
+            <div class="hero-actions" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-primary" href="https://maajankiwebtech.com/">Get Professional SEO Assistance</a>
+              <a class="btn btn-secondary" href="https://maajankiwebtech.com/">Visit Our Website</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          © 2026 <a href="https://maajankiwebtech.com/">Maajanki Web Tech</a> — MWT SEO Lens
+        </div>
+        <div style="display:flex;gap:18px;">
+          <a href="https://maajankiwebtech.com/">Official Website</a>
+          <a href="mwt-seo-lens-privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('.ext-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.ext-tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.ext-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          const panel = document.getElementById('panel-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+    </script>
+  </body>
+</html>

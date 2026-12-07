@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MWT SEO Lens Privacy Policy — Maajanki Web Tech</title>
+    <meta
+      name="description"
+      content="Privacy Policy for MWT SEO Lens Chrome Extension by Maajanki Web Tech. 100% local on-page SEO analysis with zero browsing history collection."
+    />
+    <link rel="canonical" href="https://maajankiwebtech.com/mwt-seo-lens-privacy-policy" />
+    <style>
+      :root {
+        --bg: #101522;
+        --bg-card: rgba(23, 27, 48, 0.78);
+        --border: rgba(248, 250, 252, 0.1);
+        --accent: #8b5cf6;
+        --cyan: #22d3ee;
+        --success: #34d399;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.2), transparent 36%),
+          radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.14), transparent 34%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .navbar {
+        backdrop-filter: blur(16px);
+        background: rgba(16, 21, 34, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1rem;
+      }
+      .brand span { color: var(--cyan); }
+      .nav-link {
+        color: var(--cyan);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      main {
+        padding: 48px 0 72px;
+      }
+      .card {
+        background: var(--bg-card);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.15);
+        color: var(--success);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        margin: 0 0 10px;
+        background: linear-gradient(90deg, #f8fafc, #c4b5fd, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      h2 {
+        font-size: 1.15rem;
+        color: var(--cyan);
+        margin-top: 28px;
+        margin-bottom: 8px;
+      }
+      p, li {
+        color: #cbd5e1;
+        font-size: 0.96rem;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.88rem;
+        color: #e2e8f0;
+      }
+      a { color: var(--cyan); }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="wrap nav-inner">
+        <a class="brand" href="mwt-seo-lens-landing.html">MWT <span>SEO Lens</span></a>
+        <a class="nav-link" href="mwt-seo-lens-landing.html">← Back to Extension Page</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <div class="card">
+        <span class="badge">Last Updated: December 2026</span>
+        <h1>MWT SEO Lens — Privacy Policy</h1>
+        <p>
+          <strong>MWT SEO Lens</strong> is a free on-page SEO analyzer Chrome extension developed
+          and maintained by <a href="https://maajankiwebtech.com/">Maajanki Web Tech</a>. This
+          privacy policy accurately describes what data the extension processes, how it is stored,
+          and how Chrome permissions are used.
+        </p>
+
+        <h2>1. Data Processed</h2>
+        <p>
+          When you click the MWT SEO Lens toolbar icon or click <strong>Rescan</strong>, the
+          extension inspects the currently active tab's DOM locally in your browser to evaluate:
+        </p>
+        <ul>
+          <li>Page URL, title, meta tags, canonical link, language, and charset.</li>
+          <li>Heading tags (H1–H6), image attributes (src, alt, dimensions), and anchor links.</li>
+          <li>Technical and social metadata (HTTPS status, viewport, Open Graph, Twitter Cards, JSON-LD/Microdata).</li>
+        </ul>
+
+        <h2>2. Local-Only Storage &amp; Zero External Transmission</h2>
+        <ul>
+          <li><strong>Does data leave your browser?</strong> No. All SEO analysis runs 100% locally inside your Chrome browser. MWT SEO Lens does not transmit webpage content, URLs, or audit results to Maajanki Web Tech servers or any third-party analytics service.</li>
+          <li><strong>What is stored?</strong> The extension uses <code>chrome.storage.local</code> solely to cache your most recent scan report (for the Printable Report view) and the extension installation timestamp.</li>
+          <li><strong>Browsing history:</strong> MWT SEO Lens does <strong>not</strong> collect, read, or track your browsing history.</li>
+        </ul>
+
+        <h2>3. Chrome Permissions Used</h2>
+        <ul>
+          <li><code>activeTab</code>: Grants temporary access only to the currently active tab when you explicitly open the extension popup.</li>
+          <li><code>scripting</code>: Injects the local read-only DOM inspection script into the active tab upon user invocation.</li>
+          <li><code>storage</code>: Stores the latest scan report locally on your device so the printable report page can display it.</li>
+        </ul>
+
+        <h2>4. User Control &amp; Data Deletion</h2>
+        <p>
+          Exported PDF and JSON reports are saved directly to your device only when you click
+          download. You can clear all locally cached extension data at any time by removing or
+          resetting the extension in <code>chrome://extensions</code>.
+        </p>
+
+        <h2>5. Contact Information</h2>
+        <p>
+          For any questions regarding this privacy policy or MWT SEO Lens, please contact
+          <strong>Maajanki Web Tech</strong> via our official website:
+          <a href="https://maajankiwebtech.com/">https://maajankiwebtech.com/</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © 2026 <a href="https://maajankiwebtech.com/">Maajanki Web Tech</a> •
+        <a href="mwt-seo-lens-landing.html">MWT SEO Lens</a>
+      </div>
+    </footer>
+  </body>
+</html>

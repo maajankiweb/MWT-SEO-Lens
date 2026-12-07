@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaaJanki SEO &amp; Link Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="ext-header">
+    <div class="ext-brand">
+      <img src="icons/icon48.png" alt="MaaJanki Web Tech" class="ext-logo" />
+      <div>
+        <div class="ext-title">MaaJanki SEO Inspector</div>
+        <div class="ext-sub" id="pageHost">Inspecting active tab...</div>
+      </div>
+    </div>
+    <div class="ext-score-pill" id="seoScoreBadge">--</div>
+  </header>
+
+  <nav class="ext-tabs" role="tablist">
+    <button type="button" class="ext-tab active" data-tab="seo">SEO Audit</button>
+    <button type="button" class="ext-tab" data-tab="links">Links</button>
+    <button type="button" class="ext-tab" data-tab="schema">Schema &amp; AEO</button>
+  </nav>
+
+  <main class="ext-body">
+    <div id="errorBox" class="ext-error hidden"></div>
+
+    <!-- Tab 1: SEO Audit -->
+    <section id="tab-seo" class="ext-panel">
+      <div class="ext-card">
+        <div class="ext-card-head">
+          <span>Title Tag</span>
+          <span class="ext-pill" id="titleLenPill">0 chars</span>
+        </div>
+        <p class="ext-val" id="titleVal">—</p>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-card-head">
+          <span>Meta Description</span>
+          <span class="ext-pill" id="descLenPill">0 chars</span>
+        </div>
+        <p class="ext-val" id="descVal">—</p>
+      </div>
+
+      <div class="ext-grid-2">
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="h1Count">0</div>
+          <div class="ext-stat-lbl">H1 Tags</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="wordCount">0</div>
+          <div class="ext-stat-lbl">Words</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="imgAltStat">0/0</div>
+          <div class="ext-stat-lbl">Images w/ Alt</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="ogStatus">—</div>
+          <div class="ext-stat-lbl">Open Graph</div>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="ext-card-head">
+          <span>Canonical &amp; Robots</span>
+        </div>
+        <p class="ext-val small" id="canonicalVal">—</p>
+        <p class="ext-val small muted" id="robotsVal">Robots: —</p>
+      </div>
+    </section>
+
+    <!-- Tab 2: Links & Backlinks -->
+    <section id="tab-links" class="ext-panel hidden">
+      <div class="ext-grid-2">
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="internalLinks">0</div>
+          <div class="ext-stat-lbl">Internal Links</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="externalLinks">0</div>
+          <div class="ext-stat-lbl">External Links</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="dofollowLinks">0</div>
+          <div class="ext-stat-lbl">Dofollow</div>
+        </div>
+        <div class="ext-stat">
+          <div class="ext-stat-num" id="nofollowLinks">0</div>
+          <div class="ext-stat-lbl">Nofollow</div>
+        </div>
+      </div>
+
+      <div class="ext-card" style="margin-top: 10px;">
+        <div class="ext-card-head">
+          <span>Top External Domains</span>
+        </div>
+        <ul class="ext-list" id="externalDomainList">
+          <li class="muted">No external links detected.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 3: Schema & AEO -->
+    <section id="tab-schema" class="ext-panel hidden">
+      <div class="ext-card">
+        <div class="ext-card-head">
+          <span>Detected JSON-LD Schemas</span>
+          <span class="ext-pill" id="schemaCountPill">0</span>
+        </div>
+        <ul class="ext-list" id="schemaList">
+          <li class="muted">No JSON-LD structured data found.</li>
+        </ul>
+      </div>
+
+      <div class="ext-cta-box">
+        <h3>Need Higher Rankings &amp; Authority Backlinks?</h3>
+        <p>Get a free technical SEO, Core Web Vitals, and link-building roadmap from MaaJanki Web Tech.</p>
+        <a
+          href="https://maajankiwebtech.com/contact?source=chrome-extension"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ext-btn-primary"
+        >
+          Request Free SEO Audit &rarr;
+        </a>
+        <div class="ext-tools-links">
+          <a href="https://maajankiwebtech.com/tools/meta-tag-generator" target="_blank" rel="noopener noreferrer">Meta Generator</a>
+          <a href="https://maajankiwebtech.com/tools/json-formatter" target="_blank" rel="noopener noreferrer">JSON-LD Tool</a>
+          <a href="https://maajankiwebtech.com/services/seo" target="_blank" rel="noopener noreferrer">SEO Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ext-footer">
+    <button type="button" id="copyReportBtn" class="ext-btn-ghost">Copy Report</button>
+    <a href="https://maajankiwebtech.com/?utm_source=chrome_extension" target="_blank" rel="noopener noreferrer" class="ext-powered">
+      Powered by <strong>MaaJanki Web Tech</strong>
+    </a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
